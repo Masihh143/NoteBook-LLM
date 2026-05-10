@@ -3,8 +3,8 @@
 A RAG-powered application inspired by Google NotebookLM — upload any PDF or Text document and have an intelligent conversation with it. Answers are grounded in your document's actual content, not the LLM's general knowledge.
 
 ## Submitted By
-- **Name:** Snehangshu Roy
-- **Roll Number:** 24BCS10155
+- **Name:** Mohammed Masihuddin
+- **Roll Number:** 24BCS10570
 
 ## 🚀 Key Features
 - **Upload** — Drop PDF or Text documents into the app.
@@ -101,7 +101,7 @@ NoteBook-LLM/
 ### Steps
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/SnehangshuRoy/NoteBook-LLM.git
+   git clone https://github.com/Masihh143/NoteBook-LLM.git
    cd NoteBook-LLM
    ```
 
@@ -127,4 +127,4 @@ NoteBook-LLM/
    [http://localhost:3000](http://localhost:3000)
 
 ## 📝 License
-MIT License — Snehangshu Roy
+MIT License — Mohammed Masihuddin

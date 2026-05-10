@@ -91,18 +91,18 @@ export default function NotebookLM() {
   return (
     <main className="relative min-h-screen flex flex-col items-center justify-center p-4 md:p-8 overflow-hidden">
       {/* Background Orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-600/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-600/10 rounded-full blur-[120px] pointer-events-none" />
 
 
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 p-6 flex justify-between items-center z-50 glass border-none rounded-none bg-black/20">
+      <header className="fixed top-0 left-0 right-0 p-6 flex justify-between items-center z-50 glass border-b border-neutral-200 bg-white/50">
         <div className="flex items-center gap-2">
 
           <h1 className="text-2xl font-bold tracking-tight">NotebookLM</h1>
         </div>
         {currentFile && (
-          <div className="hidden md:flex items-center gap-2 px-4 py-2 glass text-sm text-blue-300">
+          <div className="hidden md:flex items-center gap-2 px-4 py-2 glass text-sm text-emerald-700 bg-white/60">
             <FileText className="w-4 h-4" />
             {currentFile}
           </div>
@@ -123,9 +123,9 @@ export default function NotebookLM() {
               <div className="space-y-4">
                 <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight">
                   Interact with your <br />
-                  <span className="text-blue-500">knowledge base</span>
+                  <span className="text-emerald-600">knowledge base</span>
                 </h2>
-                <p className="text-neutral-400 text-lg max-w-xl mx-auto">
+                <p className="text-neutral-600 text-lg max-w-xl mx-auto">
                   Upload a document and start a conversation. Get grounded answers 
                   instantly using Google Gemini and Qdrant.
                 </p>
@@ -134,7 +134,7 @@ export default function NotebookLM() {
               <button 
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
-                className="group relative px-8 py-4 bg-white text-black font-bold rounded-2xl transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+                className="group relative px-8 py-4 bg-emerald-600 text-white shadow-lg shadow-emerald-600/20 font-bold rounded-2xl transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
               >
                 {isUploading ? (
                   <Loader2 className="w-6 h-6 animate-spin" />
@@ -158,7 +158,7 @@ export default function NotebookLM() {
               key="chat"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex-1 glass flex flex-col overflow-hidden shadow-2xl"
+              className="flex-1 glass bg-white/60 flex flex-col overflow-hidden shadow-2xl border border-neutral-200/60"
             >
               {/* Messages Area */}
               <div 
@@ -176,14 +176,14 @@ export default function NotebookLM() {
                     )}
                   >
                     <div className={cn(
-                      "w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md",
-                      msg.role === 'user' ? "bg-blue-600" : "bg-neutral-800"
+                      "w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm",
+                      msg.role === 'user' ? "bg-emerald-600 text-white" : "bg-white border border-neutral-100 text-emerald-600"
                     )}>
                       {msg.role === 'user' ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
                     </div>
                     <div className={cn(
                       "p-4 rounded-2xl text-sm leading-relaxed",
-                      msg.role === 'user' ? "bg-blue-600 text-white" : "bg-neutral-800 text-neutral-200"
+                      msg.role === 'user' ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/10" : "bg-white text-neutral-800 border border-neutral-100 shadow-sm"
                     )}>
                       <ReactMarkdown 
                         remarkPlugins={[remarkGfm]}
@@ -192,8 +192,8 @@ export default function NotebookLM() {
                           ul: ({node, ...props}) => <ul className="list-disc ml-4 mb-2" {...props} />,
                           ol: ({node, ...props}) => <ol className="list-decimal ml-4 mb-2" {...props} />,
                           li: ({node, ...props}) => <li className="mb-1" {...props} />,
-                          code: ({node, ...props}) => <code className="bg-black/30 px-1 rounded text-blue-300" {...props} />,
-                          strong: ({node, ...props}) => <strong className="font-bold text-blue-100" {...props} />,
+                          code: ({node, ...props}) => <code className="bg-neutral-100 px-1 rounded text-emerald-700" {...props} />,
+                          strong: ({node, ...props}) => <strong className="font-bold text-emerald-900" {...props} />,
                         }}
                       >
                         {msg.content}
@@ -203,10 +203,10 @@ export default function NotebookLM() {
                 ))}
                 {isChatting && (
                   <div className="flex gap-4 max-w-[85%] mr-auto">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-neutral-800">
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-white border border-neutral-100 text-emerald-600 shadow-sm">
                       <Bot className="w-5 h-5" />
                     </div>
-                    <div className="p-4 rounded-2xl bg-neutral-800 text-neutral-400 flex items-center gap-2">
+                    <div className="p-4 rounded-2xl bg-white text-neutral-500 border border-neutral-100 flex items-center gap-2 shadow-sm">
                       <Loader2 className="w-4 h-4 animate-spin" />
                       Thinking...
                     </div>
@@ -216,18 +216,18 @@ export default function NotebookLM() {
 
               {/* Chat Input Area */}
               <div className="p-6 pt-0">
-                <div className="relative flex items-center gap-2 glass p-2 rounded-2xl bg-white/5 border-white/10 focus-within:border-blue-500/50 transition-colors">
+                <div className="relative flex items-center gap-2 glass p-2 rounded-2xl bg-white/80 border-neutral-200 focus-within:border-emerald-500/50 transition-colors shadow-sm">
                   <input 
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                     placeholder="Ask a question about your document..."
-                    className="flex-1 bg-transparent border-none outline-none p-3 text-sm placeholder:text-neutral-500"
+                    className="flex-1 bg-transparent border-none outline-none p-3 text-sm placeholder:text-neutral-400 text-neutral-900"
                   />
                   <button 
                     onClick={handleSendMessage}
                     disabled={!input.trim() || isChatting}
-                    className="p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all disabled:opacity-50 disabled:grayscale"
+                    className="p-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition-all disabled:opacity-50 disabled:grayscale shadow-sm"
                   >
                     <Send className="w-5 h-5" />
                   </button>
@@ -236,7 +236,7 @@ export default function NotebookLM() {
                   <span>Powered by Gemini 1.5 Flash</span>
                   <button 
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex items-center gap-1 hover:text-white transition-colors"
+                    className="flex items-center gap-1 hover:text-emerald-600 transition-colors"
                   >
                     <Plus className="w-3 h-3" />
                     Upload new
